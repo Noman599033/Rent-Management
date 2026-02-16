@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rent_manage_app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_CONNECTION=mysql
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=rent_manage
+      - DB_USERNAME=sail
+      - DB_PASSWORD=password
+    depends_on:
+      - db
+    networks:
+      - rent_manage_network
+
+  db:
+    image: mysql:8.0
+    container_name: rent_manage_db
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=rent_manage
+      - MYSQL_USER=sail
+      - MYSQL_PASSWORD=password
+      - MYSQL_ROOT_PASSWORD=password
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - rent_manage_network
+
+networks:
+  rent_manage_network:
+    driver: bridge
+
+volumes:
+  db_data:
