@@ -2,6 +2,7 @@
 
 @section('title', 'Bill History & Payments')
 
+
 @push('styles')
 <style>
     .table-container { border-radius: 1rem; overflow: hidden; border: none; }
